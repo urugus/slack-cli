@@ -1,6 +1,6 @@
 {
   "name": "@urugus/slack-cli",
-  "version": "0.31.24",
+  "version": "0.31.25",
   "description": "A command-line tool for sending messages to Slack",
   "main": "dist/index.js",
   "bin": {
@@ -38,7 +38,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@slack/web-api": "8.4.0",
+    "@slack/web-api": "8.5.0",
     "chalk": "6.0.1",
     "commander": "15.1.0",
     "p-limit": "7.3.3",

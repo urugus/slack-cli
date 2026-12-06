@@ -1,6 +1,6 @@
 {
   "name": "@urugus/slack-cli",
-  "version": "0.31.26",
+  "version": "0.31.28",
   "description": "A command-line tool for sending messages to Slack",
   "main": "dist/index.js",
   "bin": {
@@ -45,7 +45,7 @@
     "semver": "7.8.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@types/node": "26.6.11",
     "@types/semver": "7.8.0",
     "@vitest/coverage-v8": "5.1.2",

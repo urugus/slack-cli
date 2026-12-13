@@ -141,3 +141,28 @@ test('Slack SDK retries a response interrupted while reading its body', async (t
   assert.equal(attempts, 2);
   assert.equal(result.ts, '123.456');
 });
+
+test('Slack SDK rejects redirects as HTTP errors without forwarding a token', async (t) => {
+  let redirectRequests = 0;
+  const server = createServer((req, res) => {
+    if (req.url === '/chat.postMessage') {
+      res.writeHead(302, { Location: '/redirect-target' });
+    } else {
+      redirectRequests += 1;
+    }
+    res.end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const client = new WebClient('synthetic-test-token', {
+    slackApiUrl: `http://127.0.0.1:${server.address().port}/`,
+    retryConfig: { retries: 0 },
+    logLevel: LogLevel.ERROR,
+  });
+  await assert.rejects(client.chat.postMessage({ channel: 'C123', text: 'test' }), (error) => {
+    assert.equal(error.code, ErrorCode.HTTPError);
+    assert.equal(error.statusCode, 302);
+    return true;
+  });
+  assert.equal(redirectRequests, 0);
+});
